@@ -1,0 +1,189 @@
+name: Publish
+
+on:
+  push:
+    branches:
+      - main
+      - beta
+      - alpha
+    tags:
+      - "v*"
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dist-tag:
+        description: "npm dist-tag to publish under"
+        required: false
+        default: latest
+        type: choice
+        options:
+          - latest
+          - beta
+          - alpha
+          - next
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.check.outputs.exists != 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Setup Node (npm registry auth)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Test
+        run: bun test tests
+
+      - name: Verify version matches tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          pkg_version="$(node -p "require('./package.json').version")"
+          if [ "$tag_version" != "$pkg_version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${pkg_version}"
+            exit 1
+          fi
+          echo "Version ${pkg_version} matches tag ${GITHUB_REF_NAME}"
+
+      - name: Determine npm dist-tag
+        id: dist
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DIST_TAG: ${{ inputs.dist-tag }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_DIST_TAG" ]; then
+            dist_tag="$INPUT_DIST_TAG"
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            if [[ "${GITHUB_REF_NAME#v}" == *-* ]]; then
+              dist_tag="next"
+            else
+              dist_tag="latest"
+            fi
+          else
+            case "$GITHUB_REF_NAME" in
+              main) dist_tag="latest" ;;
+              beta) dist_tag="beta" ;;
+              alpha) dist_tag="alpha" ;;
+              *) dist_tag="latest" ;;
+            esac
+          fi
+
+          version="$(node -p "require('./package.json').version")"
+          echo "tag=$dist_tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Publishing @raiton/webhooks@$version with dist-tag '$dist_tag'"
+
+      - name: Check if version is already published
+        id: check
+        env:
+          VERSION: ${{ steps.dist.outputs.version }}
+        run: |
+          if npm view "@raiton/webhooks@$VERSION" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Version $VERSION is already published on npm, skipping."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish
+        if: steps.check.outputs.exists != 'true'
+        run: npm publish --access public --provenance --tag "${{ steps.dist.outputs.tag }}"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  release:
+    name: Create tag and GitHub release
+    needs: publish
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') && needs.publish.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute tag name
+        id: tag
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          prerelease=false
+
+          case "$BRANCH" in
+            main)
+              tag="v${version}"
+              ;;
+            alpha|beta)
+              if [[ "$version" == *-"$BRANCH"* ]]; then
+                tag="v${version}"
+              else
+                tag="v${version}-${BRANCH}.${GITHUB_RUN_NUMBER}"
+              fi
+              prerelease=true
+              ;;
+            *)
+              echo "::error::Unsupported release branch '$BRANCH'"
+              exit 1
+              ;;
+          esac
+
+          # A stable branch can still carry a pre-release version (e.g. rc.1).
+          if [[ "$version" == *-* ]]; then
+            prerelease=true
+          fi
+
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag (prerelease=$prerelease)"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          PRERELEASE: ${{ steps.tag.outputs.prerelease }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::Release $TAG already exists, nothing to do."
+            exit 0
+          fi
+
+          args=(--title "$TAG" --generate-notes)
+          if [ "$PRERELEASE" = "true" ]; then
+            args+=(--prerelease)
+          fi
+
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            gh release create "$TAG" --verify-tag "${args[@]}"
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" "${args[@]}"
+          fi

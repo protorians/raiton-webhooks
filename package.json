@@ -1,0 +1,41 @@
+{
+  "name": "@raiton/webhooks",
+  "version": "0.0.1",
+  "description": "Outbound webhooks for the Raiton framework: endpoints, subscriptions, HMAC signing, delivery retries, DLQ, replay and logs.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/protorians/raiton-webhooks.git"
+  },
+  "homepage": "https://github.com/protorians/raiton-webhooks#readme",
+  "bugs": {
+    "url": "https://github.com/protorians/raiton-webhooks/issues"
+  },
+  "type": "module",
+  "main": "./source/index.ts",
+  "types": "./source/index.ts",
+  "exports": {
+    ".": "./source/index.ts"
+  },
+  "files": [
+    "source",
+    "README.md",
+    "README.fr.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "bun test tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "raiton": "^6.22.0-beta.48",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "raiton": "^6.22.0-beta.48"
+  }
+}

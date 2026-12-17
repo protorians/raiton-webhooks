@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM"],
+    "types": ["bun"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": {
+      "raiton": ["./node_modules/raiton/build/types/core/index.d.ts"],
+      "raiton/core": ["./node_modules/raiton/build/types/core/index.d.ts"],
+      "raiton/core/*": ["./node_modules/raiton/build/types/core/*"],
+      "raiton/framework": ["./node_modules/raiton/build/types/framework/index.d.ts"],
+      "raiton/framework/*": ["./node_modules/raiton/build/types/framework/*"],
+      "raiton/auth": ["./node_modules/raiton/build/types/framework/auth/index.d.ts"],
+      "raiton/contracts": ["./node_modules/raiton/build/types/contracts/index.d.ts"],
+      "raiton/types": ["./node_modules/raiton/build/types/types/index.d.ts"],
+      "raiton/events": ["./node_modules/raiton/build/types/framework/events/index.d.ts"],
+      "raiton/cqrs": ["./node_modules/raiton/build/types/framework/cqrs/index.d.ts"],
+      "raiton/queues": ["./node_modules/raiton/build/types/framework/queues/index.d.ts"],
+      "raiton/graphql": ["./node_modules/raiton/build/types/framework/graphql/index.d.ts"],
+      "raiton/manifest": ["./node_modules/raiton/build/types/manifest/index.d.ts"]
+    }
+  },
+  "include": ["source", "tests", "main.console.ts"],
+  "exclude": ["node_modules", "build", ".raiton"]
+}
