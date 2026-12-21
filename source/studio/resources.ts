@@ -1,0 +1,80 @@
+import {
+  CreateEndpointCommand,
+  UpdateEndpointCommand,
+  DisableEndpointCommand,
+  VerifyEndpointCommand,
+  ListEndpointsQuery,
+  GetEndpointQuery,
+  CreateSubscriptionCommand,
+  DeleteSubscriptionCommand,
+  ListSubscriptionsQuery,
+  CreateSecretCommand,
+  RotateSecretCommand,
+  RevokeSecretCommand,
+  IngestEventCommand,
+  DeliverEventCommand,
+  ProcessDueDeliveriesCommand,
+  ListDeliveriesQuery,
+  GetDeliveryQuery,
+  ReplayCommand,
+  ListReplaysQuery,
+  LogsQuery,
+  WebhooksHealthQuery,
+} from "../cqrs/contracts.ts"
+
+/**
+ * Studio resources generated from the same CQRS contracts as REST, GraphQL,
+ * MCP and CLI. No second admin UI and no second source of truth.
+ */
+export const WEBHOOKS_STUDIO_RESOURCES = [
+  {
+    id: "webhooks-endpoints",
+    label: "Webhook endpoints",
+    capability: "endpoints",
+    list: ListEndpointsQuery,
+    detail: GetEndpointQuery,
+    actions: [CreateEndpointCommand, UpdateEndpointCommand, VerifyEndpointCommand, DisableEndpointCommand],
+  },
+  {
+    id: "webhooks-subscriptions",
+    label: "Webhook subscriptions",
+    capability: "subscriptions",
+    list: ListSubscriptionsQuery,
+    actions: [CreateSubscriptionCommand, DeleteSubscriptionCommand],
+  },
+  {
+    id: "webhooks-secrets",
+    label: "Signing secrets",
+    capability: "signing",
+    actions: [CreateSecretCommand, RotateSecretCommand, RevokeSecretCommand],
+    sensitive: true,
+  },
+  {
+    id: "webhooks-deliveries",
+    label: "Webhook deliveries",
+    capability: "delivery",
+    list: ListDeliveriesQuery,
+    detail: GetDeliveryQuery,
+    actions: [IngestEventCommand, DeliverEventCommand, ProcessDueDeliveriesCommand],
+  },
+  {
+    id: "webhooks-replay",
+    label: "Webhook replay",
+    capability: "replay",
+    list: ListReplaysQuery,
+    actions: [ReplayCommand],
+    sensitive: true,
+  },
+  {
+    id: "webhooks-logs",
+    label: "Delivery logs and metrics",
+    capability: "logs",
+    actions: [LogsQuery],
+  },
+  {
+    id: "webhooks-health",
+    label: "Diagnostics",
+    capability: "foundation",
+    actions: [WebhooksHealthQuery],
+  },
+] as const

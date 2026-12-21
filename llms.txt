@@ -1,0 +1,77 @@
+# @raiton/webhooks
+
+Outbound webhooks for the Raiton framework: endpoints, subscriptions, HMAC
+signing, delivery retries/DLQ, replay and logs.
+
+## Quick reference
+
+- Package: `@raiton/webhooks`
+- Plugin: `WebhooksPlugin` (`source/plugin.ts`), mounted through the Artifact
+  Bridge (`source/artifacts.ts`, `package.json#raiton.artifacts`).
+- Kernel: `createWebhooksKernel(config, {adapter, now, validateSecrets, transport, dnsLookup, hooks})`
+  and `WebhooksRuntime.configure/use/require/reset()`.
+- Default adapter: `MemoryWebhooksAdapter` (`name: "memory"`).
+- Secrets: `WEBHOOKS_SIGNING_KEY`, `WEBHOOKS_ENCRYPTION_KEY` (required when
+  the module is enabled; fail-closed).
+- Capabilities: `foundation` (001), `endpoints` (002), `subscriptions` (003),
+  `signing` (004), `delivery` (005), `replay` (006), `logs` (007).
+  Dependencies: subscriptions→endpoints, signing→endpoints,
+  delivery→subscriptions, replay→delivery, logs→delivery. `foundation` is
+  always included.
+- Surfaces: REST `/webhooks/*`, GraphQL `WebhooksGraphQLResolver`, MCP server
+  `webhooks` (`webhooks.endpoint`, `webhooks.replay`, `webhooks.deliveries`),
+  agent tools `WEBHOOKS_AGENT_TOOLS`, CLI `raiton webhooks
+  init|endpoint|replay|doctor|capabilities|generate`, Studio
+  `WEBHOOKS_STUDIO_RESOURCES`.
+
+## Minimal usage
+
+```ts
+import {createWebhooksKernel, MemoryWebhooksAdapter} from "@raiton/webhooks"
+
+const kernel = createWebhooksKernel({
+  capabilities: ["foundation", "endpoints", "subscriptions", "signing", "delivery", "replay", "logs"],
+}, {
+  adapter: new MemoryWebhooksAdapter(),
+  validateSecrets: false,
+  transport: async () => ({status: 200, body: "ok"}),
+})
+
+const endpoint = await kernel.endpoints.create({url: "https://example.com/hook"}, {actorId: "u1"})
+await kernel.endpoints.verify(endpoint.id, {actorId: "u1"})
+await kernel.subscriptions.create({endpointId: endpoint.id, eventType: "order.created"}, {actorId: "u1"})
+await kernel.signing.createSecret(endpoint.id, {actorId: "u1"})
+const {deliveries} = await kernel.delivery.deliverEvent({
+  id: "evt-1", type: "order.created", payload: {orderId: "o1"},
+}, {actorId: "u1"})
+```
+
+## Signing headers
+
+- `X-Raiton-Signature`: `t=<unix>,v1=<hex>[,v1=<previous-hex>]`
+- `X-Raiton-Timestamp`: `<unix>`
+- `X-Raiton-Id`: stable idempotency key (same across replays)
+- `X-Raiton-Event`: event type
+- HMAC-SHA256 over `<timestamp>.<idempotencyKey>.<body>`
+- `verifyWebhookSignature({secrets, header, deliveryId, body, now})`
+
+## Security
+
+- Anti-SSRF blocks localhost, 127.0.0.1, ::1, private/link-local/metadata IPs,
+  non-http(s), credentials in URL; configurable allowlist/denylist and
+  `dnsLookup` hook; re-checked on delivery.
+- Replay requires confirmation (`confirm: true` or `guard: "confirm"`), quota
+  and audit; disabled or foreign endpoints are refused.
+- Multi-tenant isolation: foreign and absent resources share the same refusal.
+
+## Errors and docs
+
+See `docs/errors.md` (English) and `docs/errors.fr.md` (French). All public
+errors expose a stable `WEBHOOKS_*` code and HTTP status.
+
+## Testing
+
+- `bun run typecheck`
+- `bun test tests`
+- Deterministic mode: inject `now` (clock), `MemoryWebhooksAdapter`,
+  `dnsLookup` and `transport` into the kernel.
