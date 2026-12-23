@@ -200,7 +200,7 @@ describe("configuration and capabilities", () => {
     const healthy = await webhooksHealth(kernel)
     expect(healthy.status).toBe("healthy")
     expect(healthy.adapter).toBe("memory")
-    expect(healthy.adapterVersion).toBe("0.1.0-beta.1")
+    expect(healthy.adapterVersion).toBe("0.1.0-beta.2")
     expect(healthy.capabilities).toEqual([...ALL_CAPABILITIES])
     expect(healthy.pendingMigrations).toEqual([])
     expect(healthy.checks.find(check => check.name === "secret:WEBHOOKS_SIGNING_KEY")?.status).toBe("pass")

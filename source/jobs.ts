@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {Every, Scheduler} from "raiton/framework"
+import {Every, Hookable, Scheduler} from "raiton/framework"
 import {Process, Processor, QUEUE_PROCESSOR_METADATA} from "raiton/queues"
 import type {ProcessorMetadataInterface} from "raiton/types"
 import {WebhooksRuntime} from "./kernel.ts"
@@ -100,6 +100,7 @@ function ProcessCompat(name: string) {
   }
 }
 
+@Hookable()
 @Scheduler({name: "raiton-webhooks-maintenance"})
 export class WebhooksMaintenanceScheduler {
   @Every("30s", {name: "webhooks:delivery-retry"})
@@ -123,6 +124,7 @@ export class WebhooksMaintenanceScheduler {
   }
 }
 
+@Hookable()
 @Processor("webhooks-delivery", {concurrency: 5, timeoutMs: 30_000})
 export class WebhooksDeliveryProcessor {
   @ProcessCompat("delivery")
@@ -145,6 +147,7 @@ export class WebhooksDeliveryProcessor {
   }
 }
 
+@Hookable()
 @Processor("webhooks-maintenance", {concurrency: 2, timeoutMs: 300_000})
 export class WebhooksMaintenanceProcessor {
   @ProcessCompat("maintenance")

@@ -124,7 +124,7 @@ export class MemoryRepository<T extends BaseRecord> implements Repository<T> {
  */
 export class MemoryWebhooksAdapter implements WebhooksAdapter {
   readonly name = "memory"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
   readonly capabilities: CapabilityId[] = [...CAPABILITIES]
 
   readonly endpoints = new MemoryRepository<Endpoint>()

@@ -6,11 +6,11 @@
       "name": "@raiton/webhooks",
       "devDependencies": {
         "@types/bun": "^1.4.2",
-        "raiton": "^6.22.0-beta.48",
+        "raiton": "^6.23.2-beta.51",
         "typescript": "^7.0.2",
       },
       "peerDependencies": {
-        "raiton": "^6.22.0-beta.48",
+        "raiton": "^6.23.2-beta.51",
       },
     },
   },
@@ -353,7 +353,7 @@
 
     "queue-microtask": ["queue-microtask@1.2.3", "", {}, "sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A=="],
 
-    "raiton": ["raiton@6.22.0-beta.48", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "optionalDependencies": { "@noble/post-quantum": "0.7.1" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-5QLfY87cAipEkt1nR/b70GvaAPpgQ2pgILkF5G0PCv3vKBQqVA99B2us64zUq9dqQkdJe7IJ1HaWfPVjGq+ErQ=="],
+    "raiton": ["raiton@6.23.2-beta.51", "https://registry.npmjs.org/raiton/-/raiton-6.23.2-beta.51.tgz", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "optionalDependencies": { "@noble/post-quantum": "0.7.1" }, "hasInstallScript": true, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-h0jfbfNzBh6f1/TWtepiqQ0t1I5UXVkgIbt38tOBdGWCc0x2okjuzyanYccEPCOxn0aMLOJ9oSoHDspqBDjzOA=="],
 
     "read-yaml-file": ["read-yaml-file@1.1.0", "", { "dependencies": { "graceful-fs": "^4.1.5", "js-yaml": "^3.6.1", "pify": "^4.0.1", "strip-bom": "^3.0.0" } }, "sha512-VIMnQi/Z4HT2Fxuwg5KrY174U1VdUIASQVWXXyqtNRtxSr9IYkn1rsI6Tb6HsrHCmB7gVpNwX6JxPTHcH6IoTA=="],
 

@@ -13,9 +13,9 @@ const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, "package.json
 describe("@raiton/webhooks public surface", () => {
   it("exposes the package barrel and version", () => {
     expect(pkg.PACKAGE_NAME).toBe("@raiton/webhooks")
-    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.1")
+    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.2")
     expect(manifest.name).toBe("@raiton/webhooks")
-    expect(manifest.version).toBe("0.1.0-beta.1")
+    expect(manifest.version).toBe("0.1.0-beta.2")
     expect(manifest.main).toBe("./source/index.ts")
     expect(manifest.types).toBe("./source/index.ts")
     expect(manifest.type).toBe("module")

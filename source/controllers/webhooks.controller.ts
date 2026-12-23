@@ -1,6 +1,6 @@
 import "reflect-metadata"
 import {Authenticate, CurrentUser, Public, Scopes} from "raiton/auth"
-import {Body, Controllable, Delete, Get, HealthCheck, Param, Patch, Post, Req} from "raiton/framework"
+import {Body, Controllable, Delete, Get, HealthCheck, Hookable, Param, Patch, Post, Req} from "raiton/framework"
 import {Input, Output} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import {WebhooksRuntime} from "../kernel.ts"
@@ -76,6 +76,7 @@ function principalOrFail(principal: AuthPrincipal | null): AuthPrincipal {
   return principal!
 }
 
+@Hookable()
 @Controllable("/webhooks")
 export class WebhooksController {
   @Get("/health")

@@ -1,6 +1,6 @@
 {
   "name": "@raiton/webhooks",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Outbound webhooks for the Raiton framework: endpoints, subscriptions, HMAC signing, delivery retries, DLQ, replay and logs.",
   "repository": {
     "type": "git",
@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.22.0-beta.48",
+    "raiton": "^6.23.2-beta.51",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -74,7 +74,7 @@
     "@raiton/studio": "^0.1.0",
     "@raiton/vault": "^0.0.1",
     "@raiton/workflow": "^0.1.0",
-    "raiton": "^6.22.0-beta.48"
+    "raiton": "^6.23.2-beta.51"
   },
   "peerDependenciesMeta": {
     "@raiton/agents": {

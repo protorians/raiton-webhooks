@@ -150,7 +150,7 @@ export class WebhooksCliService {
         fs.writeFileSync(path.join(this.workdir, INSTALL_MANIFEST), JSON.stringify({
           schemaVersion: 1,
           package: "@raiton/webhooks",
-          version: "0.1.0-beta.1",
+          version: "0.1.0-beta.2",
           plugin: "WebhooksPlugin",
           adapter: "memory",
           config: CONFIG_FILE,

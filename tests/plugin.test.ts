@@ -39,7 +39,7 @@ describe("WebhooksPlugin", () => {
     const health = await webhooksHealth(kernel)
     expect(health.status).toBe("healthy")
     expect(health.adapter).toBe("memory")
-    expect(health.adapterVersion).toBe("0.1.0-beta.1")
+    expect(health.adapterVersion).toBe("0.1.0-beta.2")
     expect(health.capabilities).toEqual([...ALL_CAPABILITIES])
     expect(health.checks.find(check => check.name === "secret:WEBHOOKS_SIGNING_KEY")?.status).toBe("pass")
     // Re-running on the same scope is idempotent (no duplicate consumers or hooks).

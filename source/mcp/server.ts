@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {WebhooksRuntime} from "../kernel.ts"
 import type {WebhooksOperationContext} from "../types.ts"
 
@@ -16,9 +16,10 @@ function ctxOf(actorId?: string, tenantId?: string, correlationId?: string): Web
  * as the REST and GraphQL surfaces. Scopes and rate limiting are enforced by
  * Raiton before the method runs.
  */
+@Hookable()
 @McpServer({
   name: "webhooks",
-  version: "0.1.0-beta.1",
+  version: "0.1.0-beta.2",
   description: "Outbound webhooks: endpoints, subscriptions, signing, delivery, replay and logs.",
   path: "/mcp/webhooks",
   rateLimitPerMinute: 60,

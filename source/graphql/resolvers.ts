@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {WebhooksRuntime} from "../kernel.ts"
 import {requestContext} from "../controllers/webhooks.controller.ts"
 
@@ -22,6 +23,7 @@ function principalId(principal: AuthPrincipal | null): string {
  * guards as REST, without duplicating business rules. Secrets are always
  * returned masked; raw signing secrets are only returned once at creation.
  */
+@Hookable()
 @Resolver("WebhooksQuery")
 @Authenticate("jwt")
 export class WebhooksGraphQLResolver {

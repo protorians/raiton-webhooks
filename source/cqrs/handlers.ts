@@ -1,5 +1,6 @@
 import "reflect-metadata"
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {WebhooksRuntime, type WebhooksKernel} from "../kernel.ts"
 import {webhooksHealth} from "../plugin.ts"
 import {WEBHOOKS_ERRORS, WebhooksError} from "../errors.ts"
@@ -34,6 +35,7 @@ function eventOf(payload: Record<string, any>) {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateEndpointCommand)
 export class CreateEndpointHandler {
   async handle(message: any) {
@@ -49,6 +51,7 @@ export class CreateEndpointHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpdateEndpointCommand)
 export class UpdateEndpointHandler {
   async handle(message: any) {
@@ -64,6 +67,7 @@ export class UpdateEndpointHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DisableEndpointCommand)
 export class DisableEndpointHandler {
   async handle(message: any) {
@@ -71,6 +75,7 @@ export class DisableEndpointHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyEndpointCommand)
 export class VerifyEndpointHandler {
   async handle(message: any) {
@@ -78,6 +83,7 @@ export class VerifyEndpointHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListEndpointsQuery)
 export class ListEndpointsHandler {
   async handle(message: any) {
@@ -92,6 +98,7 @@ export class ListEndpointsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetEndpointQuery)
 export class GetEndpointHandler {
   async handle(message: any) {
@@ -99,6 +106,7 @@ export class GetEndpointHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateSubscriptionCommand)
 export class CreateSubscriptionHandler {
   async handle(message: any) {
@@ -114,6 +122,7 @@ export class CreateSubscriptionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteSubscriptionCommand)
 export class DeleteSubscriptionHandler {
   async handle(message: any) {
@@ -121,6 +130,7 @@ export class DeleteSubscriptionHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSubscriptionsQuery)
 export class ListSubscriptionsHandler {
   async handle(message: any) {
@@ -133,6 +143,7 @@ export class ListSubscriptionsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateSecretCommand)
 export class CreateSecretHandler {
   async handle(message: any) {
@@ -140,6 +151,7 @@ export class CreateSecretHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RotateSecretCommand)
 export class RotateSecretHandler {
   async handle(message: any) {
@@ -155,6 +167,7 @@ export class RotateSecretHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeSecretCommand)
 export class RevokeSecretHandler {
   async handle(message: any) {
@@ -162,6 +175,7 @@ export class RevokeSecretHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.IngestEventCommand)
 export class IngestEventHandler {
   async handle(message: any) {
@@ -169,6 +183,7 @@ export class IngestEventHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeliverEventCommand)
 export class DeliverEventHandler {
   async handle(message: any) {
@@ -176,6 +191,7 @@ export class DeliverEventHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ProcessDueDeliveriesCommand)
 export class ProcessDueDeliveriesHandler {
   async handle(message: any) {
@@ -184,6 +200,7 @@ export class ProcessDueDeliveriesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListDeliveriesQuery)
 export class ListDeliveriesHandler {
   async handle(message: any) {
@@ -202,6 +219,7 @@ export class ListDeliveriesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetDeliveryQuery)
 export class GetDeliveryHandler {
   async handle(message: any) {
@@ -209,6 +227,7 @@ export class GetDeliveryHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReplayCommand)
 export class ReplayHandler {
   async handle(message: any) {
@@ -227,6 +246,7 @@ export class ReplayHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListReplaysQuery)
 export class ListReplaysHandler {
   async handle(message: any) {
@@ -239,6 +259,7 @@ export class ListReplaysHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.LogsQuery)
 export class LogsQueryHandler {
   async handle(message: any) {
@@ -256,6 +277,7 @@ export class LogsQueryHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.WebhooksHealthQuery)
 export class WebhooksHealthHandler {
   async handle(_message: any) {

@@ -52,7 +52,7 @@ export abstract class WebhooksDomainCommand extends RaitonCommand {
 export class InitCommand extends WebhooksDomainCommand {
   readonly name = "init"
   readonly description = "Configure @raiton/webhooks dans une application Raiton"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("init")
@@ -74,7 +74,7 @@ export class InitCommand extends WebhooksDomainCommand {
 export class EndpointCommand extends WebhooksDomainCommand {
   readonly name = "endpoint"
   readonly description = "Crée, vérifie, désactive ou liste un endpoint de webhook"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("endpoint")
@@ -99,7 +99,7 @@ export class EndpointCommand extends WebhooksDomainCommand {
 export class ReplayCommand extends WebhooksDomainCommand {
   readonly name = "replay"
   readonly description = "Rejoue une livraison ou une plage d'événements avec garde"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("replay")
@@ -126,7 +126,7 @@ export class ReplayCommand extends WebhooksDomainCommand {
 export class DoctorCommand extends WebhooksDomainCommand {
   readonly name = "doctor"
   readonly description = "Diagnostique les endpoints, la DLQ, les rejeux et les migrations"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("doctor")
@@ -140,7 +140,7 @@ export class DoctorCommand extends WebhooksDomainCommand {
 export class CapabilitiesCommand extends WebhooksDomainCommand {
   readonly name = "capabilities"
   readonly description = "Liste les capacités de @raiton/webhooks et leur état"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("capabilities")
@@ -154,7 +154,7 @@ export class CapabilitiesCommand extends WebhooksDomainCommand {
 export class GenerateCommand extends WebhooksDomainCommand {
   readonly name = "generate"
   readonly description = "Génère les artefacts de persistance ORM-agnostiques et le schéma SQL"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("generate")
@@ -176,7 +176,7 @@ const DOMAIN_COMMANDS = [InitCommand, EndpointCommand, ReplayCommand, DoctorComm
 export default class WebhooksCommand extends WebhooksDomainCommand {
   readonly name = "webhooks"
   readonly description = "Webhooks sortants (@raiton/webhooks)"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const webhooks = this.webhooksParent
